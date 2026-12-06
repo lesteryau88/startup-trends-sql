@@ -56,8 +56,25 @@ FROM (SELECT p.id,
 
 Because this uses an inner `JOIN`, employees with no education records are left out, so the result is the average among employees who have at least one degree on file. Using a `LEFT JOIN` would count them as zero and give a lower average.
 
+## Key findings
+
+| # | Result |
+|---|---|
+| 1 | **2,584 companies** in the database have closed down |
+| 3 | Cash acquisitions from 2011 to 2013 totalled about **$137.8 billion** |
+| 4 | **3 people** have a Twitter handle starting with "Silver" |
+| 5 | **1 person** matches both "money" in the handle and a last name starting with K |
+| 9 | Average funding rounds per fund: **2** (low activity), **51** (middle), **252** (high) |
+| 10 | Employees at startups that closed after one round held **1.23 degrees** on average |
+
+**Fund strategy (task 9):** more active funds don't just invest in more companies, they take part in vastly more rounds: high-activity funds average about 125× as many rounds as low-activity funds. That points to a follow-on strategy, where large funds keep backing their portfolio companies round after round, while small funds tend to make one-off bets.
+
+**Education (task 10):** 1.23 degrees per employee is a baseline for failed startups; the natural next query is the same calculation for acquired or still-operating companies, to test whether education levels actually differ.
+
+Results for tasks 2, 6, 7 and 8 are row-level tables and are not reproduced here.
+
 ## Notes
 
-- **Task 5 correction:** the original condition was `last_name LIKE '%K%'`, which matches a capital K anywhere in the name (e.g. "McKay"). The task asks for last names *starting* with K, so it is now `LIKE 'K%'`.
+- **Task 5 correction:** the original condition was `last_name LIKE '%K%'`, which matches a capital K anywhere in the name (e.g. "McKay"). The task asks for last names *starting* with K, so it is now `LIKE 'K%'`. On this database both versions return the same single person, so the result is unchanged.
 - **Task 3:** the date filter `acquired_at <= '2013-12-31'` is correct for a `date` column. If the column held timestamps, `acquired_at < '2014-01-01'` would be needed to include deals made during the day on December 31.
 - All queries were checked against a mock PostgreSQL database with the same table structure, to confirm they run and return the expected shape of results.
